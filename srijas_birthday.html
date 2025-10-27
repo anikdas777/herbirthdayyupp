@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love, Srija! ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Body & Background Styles --- */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #f7d9e9 0%, #ffe8d6 100%); /* Soft, romantic gradient */
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* For floating hearts */
+            position: relative;
+        }
+
+        /* --- Main Card Container --- */
+        .card-container {
+            background: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            padding: 50px;
+            margin: 25px;
+            max-width: 750px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 1.5s ease-out forwards;
+            border: 3px solid #f06292; /* Lovely pink border */
+        }
+
+        /* --- Headings --- */
+        h1 {
+            font-family: 'Dancing Script', cursive; /* Elegant script font */
+            color: #e91e63; /* Vibrant pink */
+            font-size: 4.5em; /* Larger, more impactful */
+            margin-bottom: 10px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
+            animation: slideInLeft 1.2s ease-out;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #6a053f; /* Deeper pink/purple */
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 35px;
+            font-weight: 300;
+            animation: slideInRight 1.2s ease-out;
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* --- Main Message Paragraph --- */
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: #5a5a5a;
+            animation: fadeInText 2s ease-out;
+            animation-delay: 0.6s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* --- Magic Button --- */
+        .magic-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee2a7c); /* Gradient button */
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite, fadeIn 2.5s ease-out;
+            animation-delay: 1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .magic-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .magic-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        /* --- Footer/Signature --- */
+        .footer {
+            margin-top: 45px;
+            font-size: 1.1em;
+            color: #888;
+            animation: fadeInText 2.5s ease-out;
+            animation-delay: 1.5s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .heart-icon {
+            color: #e91e63; /* Pink heart */
+            animation: bounceIn 1s ease-out, pulse 1.5s infinite;
+            display: inline-block; /* To allow animation */
+            margin: 0 5px;
+        }
+
+        /* --- Confetti (for button click) --- */
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #ffeb3b; /* Yellow */
+            border-radius: 50%;
+            opacity: 0;
+            animation: confetti-fall 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .confetti:nth-child(2n) { background-color: #8bc34a; /* Green */ }
+        .confetti:nth-child(3n) { background-color: #2196f3; /* Blue */ }
+        .confetti:nth-child(4n) { background-color: #e91e63; /* Pink */ }
+
+        /* --- Floating Hearts (Background Effect) --- */
+        .floating-heart {
+            position: absolute;
+            bottom: -20px; /* Start below the screen */
+            font-size: 2em;
+            color: rgba(255, 105, 180, 0.7); /* Semi-transparent pink */
+            animation: floatUp 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: -1; /* Keep behind content */
+            opacity: 0; /* Hidden until JS creates them */
+        }
+        /* Variations for hearts */
+        .floating-heart:nth-child(odd) { animation-duration: 12s; animation-delay: 1s; font-size: 1.8em; }
+        .floating-heart:nth-child(even) { animation-duration: 8s; animation-delay: 0.5s; font-size: 2.2em; }
+        .floating-heart:nth-child(3n) { animation-duration: 15s; animation-delay: 2s; font-size: 2.5em; color: rgba(255, 0, 0, 0.6); }
+
+
+        /* --- Keyframe Animations --- */
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeInText {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes bounceIn {
+            0%, 20%, 40%, 60%, 80%, 100% {
+                -webkit-animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+                animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            }
+            0% { opacity: 0; transform: scale3d(0.3, 0.3, 0.3); }
+            20% { transform: scale3d(1.1, 1.1, 1.1); }
+            40% { transform: scale3d(0.9, 0.9, 0.9); }
+            60% { opacity: 1; transform: scale3d(1.03, 1.03, 1.03); }
+            80% { transform: scale3d(0.97, 0.97, 0.97); }
+            100% { opacity: 1; transform: scale3d(1, 1, 1); }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+                opacity: 1;
+                top: 0;
+                left: var(--start-left);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(720deg);
+                opacity: 0;
+                top: 100%;
+                left: var(--end-left);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+                transform: translateY(-20%) translateX(var(--float-offset)) scale(1);
+            }
+            80% {
+                opacity: 0.8;
+                transform: translateY(-80%) translateX(var(--float-offset)) scale(1);
+            }
+            100% {
+                transform: translateY(-100%) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5em; }
+            h2 { font-size: 1.5em; }
+            p { font-size: 1.1em; }
+            .card-container { padding: 35px; margin: 15px; }
+            .magic-button { padding: 15px 30px; font-size: 1em; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 1.2em; }
+            p { font-size: 1em; margin-bottom: 25px;}
+            .card-container { padding: 25px; margin: 10px; border-radius: 15px; }
+            .magic-button { padding: 12px 25px; font-size: 0.9em; }
+            .footer { margin-top: 30px; font-size: 0.9em;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="birthdayCard">
+        <h1>Happy Birthday, Srija!</h1>
+        <h2>My love, my joy, my everything...</h2>
+        
+        <p id="mainMessage">
+            On this special day, my heart overflows with gratitude for your presence in my life.
+            You are the most beautiful soul, and every moment with you is a precious gift.
+            May your birthday be as radiant and wonderful as you are.
+            <br><br>
+            Sending you all my love and warm wishes.
+        </p>
+        
+        <button class="magic-button" onclick="triggerLoveEffects()">
+            Unlock A Special Message!
+        </button>
+
+        <p class="footer">
+            Forever yours, <br> [Your Name Here] <span class="heart-icon">❤️</span>
+        </p>
+    </div>
+
+    <script>
+        // Function to create and animate confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.setProperty('--start-left', Math.random() * 100 + 'vw');
+            confetti.style.setProperty('--end-left', Math.random() * 100 + 'vw');
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+
+            confetti.addEventListener('animationend', () => {
+                confetti.remove();
+            });
+        }
+
+        // Function to create and animate floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️'; // Unicode heart symbol
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Random offset for sideways float
+            heart.style.setProperty('--float-offset', (Math.random() - 0.5) * 60 + 'px'); 
+            heart.style.animationDuration = (Math.random() * 8 + 7) + 's'; // 7 to 15 seconds
+            heart.style.animationDelay = (Math.random() * 3) + 's'; // Stagger start
+            document.body.appendChild(heart);
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        // Generate a continuous stream of floating hearts
+        setInterval(createFloatingHeart, 800); // Create a new heart every 0.8 seconds
+
+        // Main function for button click effects
+        function triggerLoveEffects() {
+            const button = document.querySelector('.magic-button');
+            const mainMessage = document.getElementById('mainMessage');
+            
+            // Change the message to a more intimate one
+            mainMessage.innerHTML = `
+                My dearest Srija, you are the missing piece in my puzzle, 
+                the melody in my song, and the warmth in my heart. 
+                Every day with you is a gift, and I promise to cherish you always.
+                <br><br>
+                May your birthday be filled with endless joy, unforgettable moments, 
+                and all the dreams you hold dear. I love you more than words can express.
+                <br><br>
+                Happy Birthday, my beautiful Srija!
+            `;
+            
+            // Disable the button and change its text/style
+            button.disabled = true;
+            button.textContent = "Love Activated! ❤️";
+            button.style.background = '#f06292'; // New background color for activated state
+            button.style.boxShadow = 'none';
+            button.style.cursor = 'default';
+
+            // Trigger confetti burst
+            for (let i = 0; i < 70; i++) {
+                createConfetti();
+            }
+        }
+    </script>
+
+</body>
+</html>
